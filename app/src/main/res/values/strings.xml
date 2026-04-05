@@ -1,3 +1,21 @@
 <resources>
     <string name="app_name">android_lab</string>
+
+    <!-- FAB -->
+    <string name="fab_add_description">Добавить заметку</string>
+
+    <!-- Список заметок -->
+    <string name="btn_edit">Изменить</string>
+    <string name="btn_delete">Удалить</string>
+
+    <!-- Диалог -->
+    <string name="hint_title">Заголовок</string>
+    <string name="hint_text">Текст заметки</string>
+    <string name="dialog_title_new">Новая заметка</string>
+    <string name="dialog_title_edit">Редактировать заметку</string>
+    <string name="btn_save">Сохранить</string>
+    <string name="btn_cancel">Отмена</string>
+
+    <!-- Ошибки -->
+    <string name="error_empty_title">Заголовок не может быть пустым</string>
 </resources>
