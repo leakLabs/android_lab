@@ -16,6 +16,18 @@
     <string name="btn_save">Сохранить</string>
     <string name="btn_cancel">Отмена</string>
 
+    <!-- Фрагменты -->
+    <string name="label_note_list">Заметки</string>
+    <string name="label_note_detail">Заметка</string>
+
+    <!-- Важность -->
+    <string name="switch_important">Важная заметка</string>
+
+    <!-- Snackbar -->
+    <string name="snackbar_note_added">Заметка добавлена</string>
+    <string name="snackbar_note_updated">Изменения сохранены</string>
+    <string name="snackbar_note_deleted">Заметка удалена</string>
+
     <!-- Ошибки -->
     <string name="error_empty_title">Заголовок не может быть пустым</string>
 </resources>

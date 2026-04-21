@@ -9,13 +9,14 @@ import com.google.android.material.button.MaterialButton
 
 class NoteAdapter(
     private val notes: MutableList<Note>,
-    private val onEdit: (Int) -> Unit,
+    private val onEdit: (Note) -> Unit,
     private val onDelete: (Int) -> Unit
 ) : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
 
     class NoteViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val tvTitle: TextView = itemView.findViewById(R.id.tvTitle)
         val tvText: TextView = itemView.findViewById(R.id.tvText)
+        val tvImportant: TextView = itemView.findViewById(R.id.tvImportant)
         val btnEdit: MaterialButton = itemView.findViewById(R.id.btnEdit)
         val btnDelete: MaterialButton = itemView.findViewById(R.id.btnDelete)
     }
@@ -30,8 +31,9 @@ class NoteAdapter(
         val note = notes[position]
         holder.tvTitle.text = note.title
         holder.tvText.text = note.text
-        holder.btnEdit.setOnClickListener { onEdit(position) }
-        holder.btnDelete.setOnClickListener { onDelete(position) }
+        holder.tvImportant.visibility = if (note.isImportant) View.VISIBLE else View.GONE
+        holder.btnEdit.setOnClickListener { onEdit(note) }
+        holder.btnDelete.setOnClickListener { onDelete(holder.adapterPosition) }
     }
 
     override fun getItemCount(): Int = notes.size
