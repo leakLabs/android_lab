@@ -32,6 +32,16 @@
                 android:ellipsize="end" />
 
             <TextView
+                android:id="@+id/tvDone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:text="✓"
+                android:textSize="16sp"
+                android:textColor="@color/color_done"
+                android:visibility="gone" />
+
+            <TextView
                 android:id="@+id/tvImportant"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

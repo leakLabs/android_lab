@@ -3,4 +3,5 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="color_important">#FFC107</color>
+    <color name="color_done">#4CAF50</color>
 </resources>

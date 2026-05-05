@@ -17,6 +17,7 @@ class NoteAdapter(
         val tvTitle: TextView = itemView.findViewById(R.id.tvTitle)
         val tvText: TextView = itemView.findViewById(R.id.tvText)
         val tvImportant: TextView = itemView.findViewById(R.id.tvImportant)
+        val tvDone: TextView = itemView.findViewById(R.id.tvDone)
         val btnEdit: MaterialButton = itemView.findViewById(R.id.btnEdit)
         val btnDelete: MaterialButton = itemView.findViewById(R.id.btnDelete)
     }
@@ -32,6 +33,7 @@ class NoteAdapter(
         holder.tvTitle.text = note.title
         holder.tvText.text = note.text
         holder.tvImportant.visibility = if (note.isImportant) View.VISIBLE else View.GONE
+        holder.tvDone.visibility = if (note.isDone) View.VISIBLE else View.GONE
         holder.btnEdit.setOnClickListener { onEdit(note) }
         holder.btnDelete.setOnClickListener { onDelete(holder.adapterPosition) }
     }

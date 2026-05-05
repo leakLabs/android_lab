@@ -20,13 +20,15 @@
     <string name="label_note_list">Заметки</string>
     <string name="label_note_detail">Заметка</string>
 
-    <!-- Важность -->
+    <!-- Важность и выполненность -->
     <string name="switch_important">Важная заметка</string>
+    <string name="switch_done">Выполнено</string>
 
     <!-- Snackbar -->
     <string name="snackbar_note_added">Заметка добавлена</string>
     <string name="snackbar_note_updated">Изменения сохранены</string>
     <string name="snackbar_note_deleted">Заметка удалена</string>
+    <string name="snackbar_load_error">Ошибка загрузки с сервера</string>
 
     <!-- Ошибки -->
     <string name="error_empty_title">Заголовок не может быть пустым</string>

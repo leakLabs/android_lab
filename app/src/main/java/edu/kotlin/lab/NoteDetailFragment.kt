@@ -33,6 +33,7 @@ class NoteDetailFragment : Fragment() {
         val etTitle = view.findViewById<TextInputEditText>(R.id.etTitle)
         val etText = view.findViewById<TextInputEditText>(R.id.etText)
         val switchImportant = view.findViewById<MaterialSwitch>(R.id.switchImportant)
+        val switchDone = view.findViewById<MaterialSwitch>(R.id.switchDone)
 
         val noteId = arguments?.getString("noteId")
         currentNote = NoteRepository.notes.find { it.id == noteId }
@@ -41,6 +42,7 @@ class NoteDetailFragment : Fragment() {
             etTitle.setText(note.title)
             etText.setText(note.text)
             switchImportant.isChecked = note.isImportant
+            switchDone.isChecked = note.isDone
         }
 
         view.findViewById<MaterialButton>(R.id.btnSave).setOnClickListener {
@@ -60,6 +62,7 @@ class NoteDetailFragment : Fragment() {
                     "title" to title,
                     "text" to text,
                     "isImportant" to switchImportant.isChecked,
+                    "isDone" to switchDone.isChecked,
                     "isNew" to (currentNote == null)
                 )
             )
