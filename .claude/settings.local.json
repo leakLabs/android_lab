@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:api-labs.wiremockapi.cloud)",
+      "Bash(Get-ChildItem -Path \"C:\\\\Users\\\\Zero\\\\Desktop\\\\android_lab\" -Recurse -Depth 3)",
+      "Bash(Select-Object FullName)",
+      "Bash(unzip -p __TRACKED_VAR__/.gradle/caches/modules-2/files-2.1/com.android.tools.build/gradle/9.1.1/62a383bdbf49b6fb5d4c63b0b2caf8798fd74328/gradle-9.1.1.jar com/android/build/gradle/internal/services/BuiltInKotlinServices.class)",
+      "Bash(unzip -l __TRACKED_VAR__/.gradle/caches/modules-2/files-2.1/com.android.tools.build/gradle/9.1.1/62a383bdbf49b6fb5d4c63b0b2caf8798fd74328/gradle-9.1.1.jar)",
+      "Read(//tmp/**)",
+      "Bash(unzip -q __TRACKED_VAR__/.gradle/caches/modules-2/files-2.1/com.android.tools.build/gradle/9.1.1/62a383bdbf49b6fb5d4c63b0b2caf8798fd74328/gradle-9.1.1.jar com/android/build/gradle/internal/services/BuiltInKotlinServices*)"
+    ]
+  }
+}
