@@ -1,78 +1,76 @@
 package edu.kotlin.lab
 
-import android.content.Context
-import androidx.core.content.edit
-import org.json.JSONArray
-import org.json.JSONObject
+import edu.kotlin.lab.db.NoteDao
+import kotlinx.coroutines.flow.Flow
+import java.time.LocalDateTime
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
-object NoteRepository {
-    val notes = mutableListOf<Note>()
-    private var initialized = false
-    private const val PREFS_NAME = "notes_prefs"
-    private const val KEY_NOTES = "notes"
+class NoteRepository(
+    private val noteDao: NoteDao,
+    private val apiService: NoteApiService
+) {
 
-    fun init(context: Context) {
-        if (!initialized) {
-            load(context)
-            initialized = true
-        }
-    }
+    fun getAllNotes(): Flow<List<Note>> = noteDao.getAllNotes()
 
-    fun save(context: Context) {
-        val array = JSONArray()
-        notes.forEach { note ->
-            array.put(JSONObject().apply {
-                put("id", note.id)
-                put("title", note.title)
-                put("text", note.text)
-                put("isImportant", note.isImportant)
-                put("isDone", note.isDone)
-            })
-        }
-        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            .edit {
-                putString(KEY_NOTES, array.toString())
-            }
-    }
+    suspend fun getById(id: String): Note? = noteDao.getById(id)
 
-    private fun load(context: Context) {
-        val json = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            .getString(KEY_NOTES, null) ?: return
-        val array = JSONArray(json)
-        for (i in 0 until array.length()) {
-            val obj = array.getJSONObject(i)
-            notes.add(
-                Note(
-                    id = obj.getString("id"),
-                    title = obj.getString("title"),
-                    text = obj.getString("text"),
-                    isImportant = obj.optBoolean("isImportant", false),
-                    isDone = obj.optBoolean("isDone", false)
-                )
-            )
-        }
-    }
+    suspend fun insert(note: Note) = noteDao.insert(note)
 
-    suspend fun fetchAndMerge(context: Context): Result<Unit> {
+    suspend fun update(note: Note) = noteDao.update(note)
+
+    suspend fun delete(note: Note) = noteDao.delete(note)
+
+    suspend fun fetchAndMerge(): Result<Unit> {
         return try {
-            val response = RetrofitClient.noteApiService.getNotes()
+            val response = apiService.getNotes()
             if (response.isSuccessful) {
                 val serverNotes = response.body()?.notes ?: emptyList()
                 for (dto in serverNotes) {
-                    val idx = notes.indexOfFirst { it.id == dto.id }
-                    if (idx >= 0) {
-                        notes[idx] = notes[idx].copy(title = dto.title, text = dto.content)
+                    val existing = noteDao.getById(dto.id)
+                    if (existing != null) {
+                        noteDao.insert(
+                            existing.copy(
+                                title = dto.title,
+                                text = dto.content,
+                                lastModifiedDate = parseIso(dto.updatedAt)
+                                    ?: existing.lastModifiedDate
+                            )
+                        )
                     } else {
-                        notes.add(Note(id = dto.id, title = dto.title, text = dto.content))
+                        noteDao.insert(
+                            Note(
+                                id = dto.id,
+                                title = dto.title,
+                                text = dto.content,
+                                lastModifiedDate = parseIso(dto.updatedAt)
+                                    ?: parseIso(dto.createdAt)
+                                    ?: System.currentTimeMillis(),
+                                reminderTime = parseIso(dto.reminderAt)
+                            )
+                        )
                     }
                 }
-                save(context)
                 Result.success(Unit)
             } else {
                 Result.failure(Exception("HTTP ${response.code()}"))
             }
         } catch (e: Exception) {
             Result.failure(e)
+        }
+    }
+
+    private val isoFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss")
+
+    private fun parseIso(value: String?): Long? {
+        value ?: return null
+        return try {
+            LocalDateTime.parse(value, isoFormatter)
+                .atZone(ZoneId.systemDefault())
+                .toInstant()
+                .toEpochMilli()
+        } catch (_: Exception) {
+            null
         }
     }
 }

@@ -6,6 +6,9 @@ data class NoteApiDto(
     data class NoteDto(
         val id: String,
         val title: String,
-        val content: String
+        val content: String,
+        val createdAt: String?,
+        val updatedAt: String?,
+        val reminderAt: String?
     )
 }

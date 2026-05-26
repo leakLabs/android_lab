@@ -30,6 +30,27 @@
     <string name="snackbar_note_deleted">Заметка удалена</string>
     <string name="snackbar_load_error">Ошибка загрузки с сервера</string>
 
+    <!-- Фильтрация -->
+    <string name="filter_all">Все</string>
+    <string name="filter_important">Важные</string>
+    <string name="filter_done">Выполненные</string>
+
+    <!-- Сортировка -->
+    <string name="sort_by_date">По дате</string>
+    <string name="sort_by_title">По заголовку</string>
+
+    <!-- Напоминания -->
+    <string name="btn_set_reminder">Установить напоминание</string>
+    <string name="btn_clear_reminder">Сбросить</string>
+    <string name="notification_title">Напоминание о заметке</string>
+    <string name="notification_channel_name">Напоминания</string>
+
+    <!-- Голосовой ввод -->
+    <string name="btn_voice">Голосовой ввод</string>
+    <string name="voice_prompt">Говорите…</string>
+    <string name="voice_unavailable">Голосовой ввод недоступен</string>
+    <string name="permission_mic_denied">Нет доступа к микрофону</string>
+
     <!-- Ошибки -->
     <string name="error_empty_title">Заголовок не может быть пустым</string>
 </resources>
